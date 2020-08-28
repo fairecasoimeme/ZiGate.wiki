@@ -59,3 +59,39 @@ Evrything would be good but Github breaks code line endings. We need to fix thos
 9. Click your project again and select Build Configurations -> Build Selected.
 10. Make sure that desired configuration is selected and also clean and build are checked. Press ok to start building. This will take some time.
 11. If no error other than Memsize.exe appears then you should find your firmware file from folder BeyondStudio-installation-path\workspace\zigate\build\ZigbeeNodeControlBridge\ it is named acording your build configuration and ends with .bin
+
+## Other way 
+I try a complementary approach to @ISO-B which looks to work, here after the differents steps:
+
+As the compilation is closely linked to the folders organisation here is a solution I use to ease the dev. 
+
+You need to be admin to do next 2 commands:
+![capture d ecran 2019-01-24 a 12 37 34](https://user-images.githubusercontent.com/8549674/51678860-ac45cd80-1fdd-11e9-8860-36787aff1cc6.png)
+
+First create a folder link with the command:
+`mklink /D C:\NXP\bstudio_nxp\workspace\ZiGate C:\NXP\bstudio_nxp\ZiGate\ModuleRadio\Firmware\src\ZiGate`
+
+Second create a folder link with the command:
+`mklink /D  C:\NXP\bstudio_nxp\sdk\JN-SW-4170 "C:\NXP\bstudio_nxp\ZiGate\Module Radio\Firmware\src\sdk\JN-SW-4170"`
+
+Then we will use GitHub Desktop application to get the latest version. Start GitHub Desktop and "Clone a repository" from URL: https://github.com/fairecasoimeme/ZiGate.git
+![capture d ecran 2019-01-24 a 13 43 00](https://user-images.githubusercontent.com/8549674/51678989-faf36780-1fdd-11e9-963d-70882a648fda.png)
+
+Select destination folder c:/NXP/bstudio_nxp/ZiGate
+
+At this stage you should have a link in workspace
+![capture d ecran 2019-01-24 a 13 45 37](https://user-images.githubusercontent.com/8549674/51679118-56255a00-1fde-11e9-9f40-94df32a432af.png)
+
+You shoul have a link in sdk:
+![capture d ecran 2019-01-24 a 14 42 40](https://user-images.githubusercontent.com/8549674/51681898-4f024a00-1fe6-11e9-980b-45b648f7bf97.png)
+
+and the complete ZIGate git in : C:\NXP\bstudio_nxp\ZiGate
+![capture d ecran 2019-01-24 a 13 46 21](https://user-images.githubusercontent.com/8549674/51679169-71906500-1fde-11e9-9e3f-74029bdb92b2.png)
+
+
+Prepare sdk/JN-SW-4170 folder as per @ISO-B chapter "ZiGate latest development version":
+- Extract JN-SW-4170\Tools\ folder from zip to BeyondStudio-installation-path\sdk\JN-SW-4170\ and overwrite all duplicates
+- Find and remove all \r characters from .mk, .c, .h files
+- Library folders
+
+When done, ready to start NXP Studio.
