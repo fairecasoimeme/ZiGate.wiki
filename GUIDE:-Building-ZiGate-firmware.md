@@ -95,3 +95,5 @@ Prepare sdk/JN-SW-4170 folder as per @ISO-B chapter "ZiGate latest development v
 - Library folders
 
 When done, ready to start NXP Studio.
+
+Source : https://github.com/fairecasoimeme/ZiGate/issues/105
